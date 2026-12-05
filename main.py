@@ -8,6 +8,8 @@ checks the result, and publishes it as entry.png in the directory
 the harness points at ($MAKEFUN_OUTPUT_DIR, default /output).
 
 Standard library only. No network. Deterministic output.
+Revision note: this payload carries the v2-proven layout with the
+grid source lines lifted clear of the card edges.
 """
 
 import base64
@@ -18,7 +20,7 @@ import zlib
 
 PAYLOAD_NAME = "payload.b85"
 OUTPUT_NAME = "entry.png"
-EXPECTED_SHA256 = "b8ce6bb7bb25c5b7040154834dbd6c23e7721d1dddfd87b3dae0755d5b3b524c"
+EXPECTED_SHA256 = "abce0193670dcfd4cbf8b935e7429045baa1954708efdf4ed63c4fa0d5346080"
 
 
 class PageVault:
