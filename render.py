@@ -44,7 +44,7 @@ body {
        border-right:1px solid #b9a888; }
 .num:last-child { border-right:none; }
 .num .v { font-size:20px; font-weight:bold; }
-.num .v sup { font-size:11px; color:#a31f34; }
+.num .v sup { font-size:13px; color:#a31f34; margin-left:3px; font-weight:bold; }
 .num .l { font-family:"DejaVu Sans", Arial, sans-serif; font-size:8.6px;
           letter-spacing:.4px; color:#4a3f30; text-transform:uppercase; }
 .numbers-title { font-family:"DejaVu Sans", Arial, sans-serif; font-size:9px;
@@ -162,6 +162,11 @@ ART_INDIA = art("""
 <rect x="40" y="76" width="220" height="6" fill="#191410"/>
 <path d="M96 62 L196 22" stroke="#a31f34" stroke-width="5" fill="none"/>
 <polygon points="196,22 182,24 190,36" fill="#a31f34" stroke="#191410" stroke-width="2"/>
+<circle cx="150" cy="23" r="5" fill="#f4ead2" stroke="#191410" stroke-width="2.5"/>
+<line x1="150" y1="16" x2="150" y2="2" stroke="#191410" stroke-width="2.6"/>
+<polygon points="150,2 168,6 150,11" fill="#a31f34" stroke="#191410" stroke-width="2"/>
+<rect x="143" y="58" width="14" height="16" fill="#191410"/>
+<rect x="138" y="82" width="24" height="2" fill="#191410"/><rect x="132" y="84" width="36" height="2" fill="#191410"/>
 """, "#d97b06", h=70, nat_h=86)
 
 ART_PAYROLL = art("""
@@ -229,6 +234,17 @@ ART_ITALY = small("""
 <rect x="146" y="8" width="38" height="16" fill="#b3541e" stroke="#191410" stroke-width="2.4"/>
 <line x1="150" y1="16" x2="180" y2="16" stroke="#f4ead2" stroke-width="3"/>
 <line x1="146" y1="24" x2="140" y2="36" stroke="#191410" stroke-width="2.4"/>
+<circle cx="85" cy="9" r="6" fill="#f4ead2" stroke="#191410" stroke-width="2.5"/>
+<line x1="85" y1="9" x2="85" y2="5" stroke="#191410" stroke-width="2"/>
+<line x1="85" y1="9" x2="88" y2="9" stroke="#191410" stroke-width="2"/>
+<rect x="60" y="36" width="40" height="6" fill="#b3541e" stroke="#191410" stroke-width="2"/>
+<rect x="150" y="38" width="34" height="12" fill="#191410"/>
+<rect x="168" y="41" width="10" height="6" fill="#f4ead2"/>
+<rect x="152" y="32" width="5" height="6" fill="#191410"/>
+<circle cx="158" cy="51" r="3" fill="#191410"/><circle cx="176" cy="51" r="3" fill="#191410"/>
+<circle cx="154" cy="28" r="3" fill="#f4ead2" stroke="#191410" stroke-width="1.5"/>
+<circle cx="150" cy="22" r="2.5" fill="#f4ead2" stroke="#191410" stroke-width="1.5"/>
+<line x1="6" y1="54" x2="184" y2="54" stroke="#191410" stroke-width="1.6"/>
 """, "#b3541e")
 
 ART_SYDNEY = small("""
@@ -265,6 +281,11 @@ ART_BOLTON = small("""
 <line x1="95" y1="26" x2="95" y2="36" stroke="#191410" stroke-width="2.6"/>
 <line x1="82" y1="36" x2="108" y2="36" stroke="#191410" stroke-width="2.6"/>
 <polygon points="82,36 76,45 88,45" fill="#6d4c2f" stroke="#191410" stroke-width="2"/><polygon points="108,36 102,45 114,45" fill="#6d4c2f" stroke="#191410" stroke-width="2"/>
+<circle cx="95" cy="19" r="4" fill="#f4ead2" stroke="#191410" stroke-width="2"/>
+<line x1="95" y1="14" x2="95" y2="2" stroke="#191410" stroke-width="2.6"/>
+<polygon points="95,2 112,5 95,9" fill="#a31f34" stroke="#191410" stroke-width="2"/>
+<rect x="54" y="32" width="9" height="12" fill="#191410"/><rect x="132" y="32" width="9" height="12" fill="#191410"/>
+<rect x="36" y="54" width="118" height="2" fill="#191410"/>
 """, "#6d4c2f")
 
 ART_CHESS = small("""
@@ -290,30 +311,30 @@ LEADS = [
     scene(1, "UKRAINE &middot; DAY OF MOURNING",
           "Kyiv mourns 14 killed in two-day strikes",
           "Russian strikes on 2&ndash;3 Dec killed 14 and injured 88, the prosecutor&rsquo;s "
-          "revised toll; five of the dead were at the Oazis mall. Flags flew at half-mast, "
+          "revised toll; five of the dead were at the Oasis mall. Flags flew at half-mast, "
           "entertainment cancelled.",
           "Kyiv Prosecutor &middot; Reuters", "conf", "CONFIRMED", ART_KYIV, lead=True,
           why="the toll was revised on 4 Dec &mdash; the city&rsquo;s official count, not the first reports."),
     scene(2, "INDIA &middot; RESERVE BANK",
-          "RBI stuns markets with a hike to 6.00%",
+          "RBI raises repo rate to 6.00%",
           "The repo rate rose from 5.50% to 6.00% &mdash; a 50-point move, above forecast &mdash; "
           "with inflation over the 6% ceiling. Yet the FY27 growth outlook was raised to 7.5%.",
           "RBI &middot; Reuters", "off", "OFFICIAL", ART_INDIA, lead=True,
           why="a hike and a growth upgrade at once: the bank is fighting prices, not weak demand."),
-    scene(3, "UNITED STATES &middot; JOBS",
-          "Payrolls shock: 6,000 jobs lost in November",
-          "Employers cut 6,000 jobs against a forecast of +90,000, the Bureau of Labor "
-          "Statistics reported on Friday; the jobless rate held at 4.0%.",
-          "BLS", "off", "OFFICIAL", ART_PAYROLL, lead=True,
-          why="a 96,000-job miss forces markets to reprice the whole interest-rate path."),
-]
-
-SMALL_A = [
-    scene(4, "IRAN &middot; STRAIT OF HORMUZ",
+    scene(3, "IRAN &middot; STRAIT OF HORMUZ",
           "IRGC claims tankers struck mines",
           "Tehran says tankers hit mines in the strait; the claim is not independently "
           "verified. CENTCOM says the transit lane is clear.",
-          "IRGC &middot; CENTCOM", "claim", "CLAIM", ART_HORMUZ),
+          "IRGC &middot; CENTCOM", "claim", "CLAIM", ART_HORMUZ, lead=True,
+          why="the strait carries about a fifth of the world's seaborne oil &mdash; any threat to it moves prices everywhere."),
+]
+
+SMALL_A = [
+    scene(4, "UNITED STATES &middot; JOBS",
+          "US payrolls fall 6,000 in November",
+          "Employers cut 6,000 jobs against a forecast of +90,000, the Bureau of Labor "
+          "Statistics reported on Friday; the jobless rate held at 4.0%.",
+          "BLS", "off", "OFFICIAL", ART_PAYROLL),
     scene(5, "PYONGYANG &middot; NORTH KOREA",
           "Kim home by train at dawn",
           "The armoured train crossed back before dawn, ending his first state visit to China.",
@@ -342,7 +363,7 @@ SMALL_B = [
           "AI stocks slide on OpenAI report",
           "Revenue ran ~20% below the internal outlook, WSJ says; a Nvidia filing delay "
           "followed: Nasdaq &minus;2.4%, Nvidia &minus;7.8%.",
-          "WSJ &middot; Reuters", "conf", "CONFIRMED", ART_OPENAI),
+          "WSJ &middot; REUTERS", "conf", "CONFIRMED", ART_OPENAI),
     scene(11, "SEOUL &middot; MARKETS",
           "Kospi peaks +2.98%, closes &minus;5.01%",
           "Intraday high 5,682.55 gave way to a 5,241.55 close; Samsung fell 6.07%.",
@@ -386,27 +407,33 @@ def brief(b):
 
 MAP_SVG = """<svg viewBox="0 0 300 148" style="width:100%;display:block" xmlns="http://www.w3.org/2000/svg">
 <rect x="0" y="0" width="300" height="148" fill="#e9dcbc"/>
-<g fill="#131f38" stroke="#191410" stroke-width="1.6">
-<path d="M18 38 L48 26 L86 24 L104 34 L100 52 L84 56 L74 70 L58 66 L44 76 L34 58 L20 50 Z"/>
-<path d="M72 84 L92 80 L100 96 L94 124 L82 116 L74 98 Z"/>
-<path d="M142 30 L168 26 L180 36 L172 50 L154 48 L144 42 Z"/>
-<path d="M148 58 L176 54 L188 76 L180 108 L164 100 L152 78 Z"/>
-<path d="M182 26 L238 22 L264 40 L256 66 L232 64 L216 82 L200 66 L186 48 Z"/>
-<path d="M240 106 L266 102 L272 116 L254 124 L242 118 Z"/>
+<g fill="#131f38" stroke="#191410" stroke-width="1.4">
+<path d="M10,20 L21,16 L33,16 L46,16 L58,18 L71,17 L79,20 L85,23 L93,26 L96,25 L100,29 L106,33 L104,35 L100,35 L96,38 L93,38 L92,40 L88,41 L87,45 L83,48 L83,53 L80,49 L76,49 L73,49 L69,53 L70,58 L74,58 L75,57 L77,57 L78,61 L83,63 L86,68 L81,67 L75,63 L69,61 L63,58 L55,50 L50,46 L47,40 L46,34 L42,26 L33,25 L23,25 L17,26 Z"/>
+<path d="M102,21 L113,25 L117,21 L125,18 L133,16 L129,12 L113,12 L102,13 L100,16 Z"/>
+<path d="M86,68 L90,65 L97,66 L100,67 L107,70 L108,74 L113,77 L121,81 L118,86 L117,92 L110,97 L106,101 L102,105 L98,108 L95,111 L93,115 L93,118 L91,118 L89,115 L89,110 L89,104 L91,99 L92,90 L88,86 L83,79 L83,75 L83,71 Z"/>
+<path d="M136,62 L142,49 L150,44 L158,44 L167,48 L175,49 L177,49 L179,51 L186,64 L193,65 L190,74 L183,78 L183,86 L180,90 L178,95 L173,101 L167,103 L163,97 L161,89 L160,79 L158,71 L143,71 L139,67 Z"/>
+<path d="M142,44 L143,39 L148,38 L150,36 L153,35 L157,30 L157,27 L161,28 L165,28 L168,29 L170,26 L173,25 L175,23 L175,16 L183,18 L192,17 L200,17 L208,15 L217,14 L225,12 L233,11 L242,13 L250,14 L258,15 L267,15 L275,16 L283,16 L292,20 L298,21 L292,25 L285,25 L282,31 L275,26 L268,33 L267,40 L263,38 L258,40 L256,41 L255,43 L252,42 L250,46 L252,49 L248,53 L242,58 L240,59 L238,66 L236,67 L233,67 L232,64 L228,61 L225,56 L222,58 L217,63 L214,67 L212,58 L208,56 L205,53 L202,53 L198,53 L195,52 L192,50 L190,49 L187,50 L190,58 L194,64 L189,67 L184,63 L180,57 L183,49 L180,44 L175,44 L173,44 L169,44 L165,43 L160,42 L155,41 L150,42 L148,44 L145,44 Z"/>
+<path d="M159,41 L164,40 L169,43 L167,45 L162,43 L158,42 Z"/>
+<path d="M146,33 L148,30 L146,28 L148,26 L150,30 L151,32 Z"/>
+<path d="M258,49 L260,47 L263,46 L264,45 L267,44 L268,41 L268,39 L268,37 L266,40 L263,44 L261,46 L258,48 Z"/>
+<path d="M245,92 L245,99 L247,103 L253,101 L260,100 L264,103 L267,105 L271,105 L275,104 L278,100 L278,96 L275,92 L272,90 L268,86 L268,83 L264,84 L260,84 L258,85 L255,86 L252,88 L248,90 Z"/>
+<path d="M271,108 L273,108 L273,109 L271,109 Z"/>
+<path d="M289,111 L292,109 L294,108 L296,105 L298,105 L295,109 L291,112 Z"/>
+<path d="M187,87 L189,86 L192,87 L191,90 L188,95 L187,90 Z"/>
 </g>
-<g fill="#131f38"><circle cx="224" cy="86" r="3"/><circle cx="238" cy="90" r="3"/><circle cx="252" cy="85" r="3"/><ellipse cx="254" cy="42" rx="4" ry="6"/></g>
+<g fill="#131f38"><ellipse cx="232" cy="72" rx="3" ry="1.5"/><ellipse cx="240" cy="74" rx="4" ry="1.5"/><ellipse cx="250" cy="72" rx="3" ry="1.5"/><ellipse cx="260" cy="70" rx="2.5" ry="1.5"/><ellipse cx="136" cy="20" rx="3" ry="1.5"/><ellipse cx="76" cy="58" rx="4" ry="1.2"/><circle cx="216" cy="68" r="1.5"/></g>
 <g font-family="DejaVu Sans, Arial" font-size="8.5" font-weight="bold" text-anchor="middle">
 <g fill="#a31f34" stroke="#191410" stroke-width="1.4">
-<circle cx="172" cy="34" r="7"/><circle cx="202" cy="72" r="7"/><circle cx="56" cy="50" r="7"/><circle cx="188" cy="60" r="7"/>
-<circle cx="240" cy="38" r="7"/><circle cx="234" cy="84" r="7"/><circle cx="172" cy="70" r="7"/><circle cx="150" cy="45" r="7"/>
-<circle cx="258" cy="118" r="7"/><circle cx="36" cy="48" r="7"/><circle cx="251" cy="54" r="7"/><circle cx="76" cy="58" r="7"/>
-<circle cx="196" cy="42" r="7"/>
+<circle cx="175" cy="33" r="7"/><circle cx="211" cy="58" r="7"/><circle cx="197" cy="49" r="7"/><circle cx="83" cy="43" r="7"/>
+<circle cx="247" cy="36" r="7"/><circle cx="251" cy="62" r="7"/><circle cx="186" cy="58" r="7"/><circle cx="161" cy="40" r="7"/>
+<circle cx="276" cy="102" r="7"/><circle cx="48" cy="43" r="7"/><circle cx="259" cy="44" r="7"/><circle cx="95" cy="35" r="7"/>
+<circle cx="148" cy="32" r="7"/>
 </g>
 <g fill="#ffffff">
-<text x="172" y="37">1</text><text x="202" y="75">2</text><text x="56" y="53">3</text><text x="188" y="63">4</text>
-<text x="240" y="41">5</text><text x="234" y="87">6</text><text x="172" y="73">7</text><text x="150" y="48">8</text>
-<text x="258" y="121">9</text><text x="36" y="51">10</text><text x="251" y="57">11</text><text x="76" y="61">12</text>
-<text x="196" y="45">13</text>
+<text x="175" y="36">1</text><text x="211" y="61">2</text><text x="197" y="52">3</text><text x="83" y="46">4</text>
+<text x="247" y="39">5</text><text x="251" y="65">6</text><text x="186" y="61">7</text><text x="161" y="43">8</text>
+<text x="276" y="105">9</text><text x="48" y="46">10</text><text x="259" y="47">11</text><text x="95" y="38">12</text>
+<text x="148" y="35">13</text>
 </g></g>
 <rect x="1" y="1" width="298" height="146" fill="none" stroke="#191410" stroke-width="2.5"/>
 </svg>"""
@@ -426,15 +453,15 @@ HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>""" + CSS + ""
 <div class="numbers">
   <div class="num"><div class="v">14<sup>1</sup></div><div class="l">killed in Kyiv, toll revised</div></div>
   <div class="num"><div class="v">6.00%<sup>2</sup></div><div class="l">India repo rate, up 50 pts</div></div>
-  <div class="num"><div class="v">&minus;6,000<sup>3</sup></div><div class="l">US November payrolls</div></div>
-  <div class="num"><div class="v">41.7&deg;C<sup>9</sup></div><div class="l">Sydney airport peak</div></div>
+  <div class="num"><div class="v">&minus;6,000<sup>4</sup></div><div class="l">US November payrolls</div></div>
+  <div class="num"><div class="v">62<sup>16</sup></div><div class="l">dead in Papua</div></div>
   <div class="num"><div class="v">&minus;5.01%<sup>11</sup></div><div class="l">Kospi close on Friday</div></div>
   <div class="num"><div class="v">5&frac12;&ndash;3&frac12;<sup>13</sup></div><div class="l">Sindarov&rsquo;s chess lead</div></div>
 </div></div>
 
 <div class="row">""" + "".join(LEADS) + """</div>
 
-<div class="utc"><span><b>THURSDAY IN UTC</b></span><span>DAWN Kim crosses home</span><span><b>12:55</b> Falcon 9 launch</span><span><b>13:30</b> US payrolls &minus;6K</span><span>AFTERNOON Bolton jailed</span><span>SUNDOWN Hanukkah candle</span></div>
+<div class="utc"><span><b>FRIDAY IN UTC</b></span><span>DAWN Kim crosses home</span><span><b>12:55</b> Falcon 9 launch</span><span><b>13:30</b> US payrolls &minus;6K</span><span>AFTERNOON Bolton jailed</span><span>SUNDOWN Hanukkah candle</span></div>
 
 <div class="row">""" + "".join(SMALL_A) + """</div>
 <div class="row">""" + "".join(SMALL_B) + """</div>
@@ -442,7 +469,7 @@ HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>""" + CSS + ""
 <div class="row" style="align-items:stretch">
   <div class="mapcard"><div class="kick">WHERE IT HAPPENED &middot; PINS 1&ndash;13</div>
   """ + MAP_SVG + """
-  <div style="font-size:8.8px;line-height:1.35;margin-top:3px">1 Kyiv &middot; 2 Mumbai &middot; 3 Washington &middot; 4 Hormuz &middot; 5 Pyongyang &middot; 6 Manila &middot; 7 Riyadh &middot; 8 Rome &middot; 9 Sydney &middot; 10 San Francisco &middot; 11 Seoul &middot; 12 Greenbelt &middot; 13 Tashkent</div>
+  <div style="font-size:8.8px;line-height:1.35;margin-top:3px">1 Kyiv &middot; 2 Mumbai &middot; 3 Hormuz &middot; 4 Washington &middot; 5 Pyongyang &middot; 6 Manila &middot; 7 Riyadh &middot; 8 Rome &middot; 9 Sydney &middot; 10 San Francisco &middot; 11 Seoul &middot; 12 Greenbelt &middot; 13 Geneva</div>
   </div>
   <div class="also"><h3>ALSO ON FRIDAY 4 DECEMBER &middot; 17 MORE, ALL SOURCED</h3>
   <div class="cols"><div class="col">""" + "".join(brief(b) for b in BRIEFS_L) + """</div>
