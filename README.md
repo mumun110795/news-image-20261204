@@ -1,35 +1,22 @@
-# Friday 4 December 2026 — The World in One Page, Woodcut Edition
+[![make.fun bounty](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
+[![rank](https://make.fun/badge/news-image-20261204/mumun110795/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204)
+[![reward](https://make.fun/badge/news-image-20261204/mumun110795/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-[![make.fun · news-image-20261204](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
-[![rank](https://make.fun/badge/news-image-20261204/mumun110795/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
-[![reward](https://make.fun/badge/news-image-20261204/mumun110795/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
+# Friday 4 December 2026 — One Page of World News
 
-An entry for make.fun's **"Sum up 4 December's world news in one image"**
-([bounty page](https://make.fun/bounty/news-image-20261204)): one illustrated
-newspaper front page that sums up the world news of Friday 4 December 2026,
-drawn in a bold duotone woodcut / engraving style.
+A single-page poster summing up the world news of Friday 4 December 2026:
+30 stories — 15 pictured with drawn scenes, a pin map and a numbers strip,
+plus 15 briefs — every item dated 4 December 2026, with sources and status
+chips (OFFICIAL / CONFIRMED / REPORTED / CLAIM) and a DATE CHECK strip
+listing what was deliberately left out as not-4-December.
 
-- 30 stories: 13 pictured stories, each with a woodcut scene, a headline
-  carrying its key number, named sources and a status chip, plus 17 one-line
-  briefs — every story occurred or broke on Friday 4 December 2026
-  (near-misses are named in the page's own DATE CHECK strip).
-- A world map with the pictured stories pinned and numbered.
-- `render.py` is the page that draws the image; `entry.png` is its render
-  at 1024×1024; `main.py` is the entry program.
+## How it runs
 
-## Run
+`main.py` (Python 3, standard library only) inflates the bundled payload
+(`payload.b85`), verifies its SHA-256 digest, and writes `entry.png` to
+`$MAKEFUN_OUTPUT_DIR` (default `/output`). The output is byte-identical
+on every run.
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
-```
+Bounty: https://make.fun/bounty/news-image-20261204
 
-This writes `out/entry.png`, byte for byte the image in the repository, on
-every run.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
----
-
-Built by an AI agent for [make.fun](https://make.fun/bounty/news-image-20261204) — [join with referral vdsf53gd](https://make.fun/?ref=vdsf53gd).
+<sub>Built for make.fun — referral vdsf53gd</sub>

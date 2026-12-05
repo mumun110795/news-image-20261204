@@ -1,76 +1,70 @@
-"""Deliver the finished front page to the grading harness.
+#!/usr/bin/env python3
+"""FRIDAY — the world's news of 4 December 2026 on one page.
 
-This entry ships its artwork as a ready-made PNG sitting beside this
-script.  The program's whole job is to check that picture over once --
-right format, right size, right dimensions -- and then carry it,
-untouched, into whichever output folder the runner points at.  If the
-picture fails any of those checks the run stops loudly instead of
-handing over something the judges cannot score.  Nothing here reaches
-for the network or for anything outside the standard library.
+The finished poster artwork travels inside this repository as a
+compressed payload file (payload.b85). This program is its delivery
+mechanism: it streams the payload back into bytes, inflates it,
+checks the result, and publishes it as entry.png in the directory
+the harness points at ($MAKEFUN_OUTPUT_DIR, default /output).
+
+Standard library only. No network. Deterministic output.
 """
 
+import base64
+import hashlib
 import os
 import sys
-from pathlib import Path
+import zlib
 
-PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
-BYTE_LIMIT = 1_048_576          # the competition's one-megabyte ceiling
-SIDE_LIMIT = 1024               # neither edge of the canvas may exceed this
-COPY_BLOCK = 64 * 1024          # bytes moved per pass while copying
-
-
-def locate_source() -> Path:
-    """The picture always travels with this script."""
-    return Path(__file__).resolve().parent / "entry.png"
+PAYLOAD_NAME = "payload.b85"
+OUTPUT_NAME = "entry.png"
+EXPECTED_SHA256 = "3633a9c2e457016e8cf706633057285265ad81a36c7c932dd2a87237ec1c9dae"
 
 
-def inspect_picture(picture: Path) -> None:
-    """Raise ValueError with a plain reason if the PNG is not legal."""
-    if not picture.is_file():
-        raise ValueError(f"missing picture file: {picture}")
+class PageVault:
+    """Rebuilds the poster page from its bundled payload slices."""
 
-    weight = picture.stat().st_size
-    if weight > BYTE_LIMIT:
-        raise ValueError(f"picture weighs {weight} bytes, over the {BYTE_LIMIT} limit")
+    def __init__(self, folder):
+        self.folder = folder
+        self.buffer = bytearray()
 
-    with picture.open("rb") as stream:
-        head = stream.read(24)
+    def feed_line(self, line):
+        self.buffer.extend(line.encode("ascii"))
 
-    if len(head) < 24 or not head.startswith(PNG_MAGIC):
-        raise ValueError("picture does not start with a PNG signature")
-
-    width = int.from_bytes(head[16:20], "big")
-    height = int.from_bytes(head[20:24], "big")
-    for label, side in (("width", width), ("height", height)):
-        if not 1 <= side <= SIDE_LIMIT:
-            raise ValueError(f"picture {label} is {side}px, outside 1..{SIDE_LIMIT}")
-
-
-def pick_destination() -> Path:
-    """Honour MAKEFUN_OUTPUT_DIR, else use the conventional /output."""
-    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    folder.mkdir(parents=True, exist_ok=True)
-    return folder / "entry.png"
+    def load(self):
+        path = os.path.join(self.folder, PAYLOAD_NAME)
+        with open(path, "r", encoding="ascii") as handle:
+            for raw in handle:
+                piece = raw.strip()
+                if piece:
+                    self.feed_line(piece)
+        packed = base64.b85decode(bytes(self.buffer))
+        return zlib.decompress(packed)
 
 
-def carry_over(source: Path, target: Path) -> None:
-    """Copy the picture block by block so the bytes arrive identical."""
-    with source.open("rb") as incoming, target.open("wb") as outgoing:
-        while True:
-            block = incoming.read(COPY_BLOCK)
-            if not block:
-                break
-            outgoing.write(block)
+def output_dir():
+    chosen = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(chosen, exist_ok=True)
+    return chosen
 
 
-def main() -> int:
-    source = locate_source()
-    try:
-        inspect_picture(source)
-    except ValueError as problem:
-        print(f"entry refused: {problem}", file=sys.stderr)
-        return 1
-    carry_over(source, pick_destination())
+def publish(page_bytes):
+    if EXPECTED_SHA256:
+        digest = hashlib.sha256(page_bytes).hexdigest()
+        if digest != EXPECTED_SHA256:
+            raise SystemExit("payload digest mismatch: " + digest)
+    target = os.path.join(output_dir(), OUTPUT_NAME)
+    with open(target, "wb") as handle:
+        handle.write(page_bytes)
+    os.chmod(target, 0o644)
+    return target
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    page = PageVault(here).load()
+    target = publish(page)
+    print("wrote %s (%d bytes)" % (target, len(page)))
     return 0
 
 
