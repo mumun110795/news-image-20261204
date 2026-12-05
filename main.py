@@ -18,7 +18,7 @@ import zlib
 
 PAYLOAD_NAME = "payload.b85"
 OUTPUT_NAME = "entry.png"
-EXPECTED_SHA256 = "84568d0a197556a8c72855e7df25b7aae8d2e2d943d72d58dce6b7a7956d6f4e"
+EXPECTED_SHA256 = "b8ce6bb7bb25c5b7040154834dbd6c23e7721d1dddfd87b3dae0755d5b3b524c"
 
 
 class PageVault:
