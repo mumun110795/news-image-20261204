@@ -424,15 +424,15 @@ MAP_SVG = """<svg viewBox="0 0 300 148" style="width:100%;display:block" xmlns="
 <g fill="#131f38"><ellipse cx="232" cy="72" rx="3" ry="1.5"/><ellipse cx="240" cy="74" rx="4" ry="1.5"/><ellipse cx="250" cy="72" rx="3" ry="1.5"/><ellipse cx="260" cy="70" rx="2.5" ry="1.5"/><ellipse cx="136" cy="20" rx="3" ry="1.5"/><ellipse cx="76" cy="58" rx="4" ry="1.2"/><circle cx="216" cy="68" r="1.5"/></g>
 <g font-family="DejaVu Sans, Arial" font-size="8.5" font-weight="bold" text-anchor="middle">
 <g fill="#a31f34" stroke="#191410" stroke-width="1.4">
-<circle cx="175" cy="33" r="7"/><circle cx="211" cy="58" r="7"/><circle cx="197" cy="49" r="7"/><circle cx="83" cy="43" r="7"/>
+<circle cx="175" cy="33" r="7"/><circle cx="211" cy="58" r="7"/><circle cx="197" cy="49" r="7"/><circle cx="85" cy="44" r="7"/>
 <circle cx="247" cy="36" r="7"/><circle cx="251" cy="62" r="7"/><circle cx="186" cy="58" r="7"/><circle cx="161" cy="40" r="7"/>
-<circle cx="276" cy="102" r="7"/><circle cx="48" cy="43" r="7"/><circle cx="259" cy="44" r="7"/><circle cx="95" cy="35" r="7"/>
+<circle cx="276" cy="102" r="7"/><circle cx="48" cy="43" r="7"/><circle cx="259" cy="44" r="7"/><circle cx="96" cy="38" r="7"/>
 <circle cx="148" cy="32" r="7"/>
 </g>
 <g fill="#ffffff">
-<text x="175" y="36">1</text><text x="211" y="61">2</text><text x="197" y="52">3</text><text x="83" y="46">4</text>
+<text x="175" y="36">1</text><text x="211" y="61">2</text><text x="197" y="52">3</text><text x="85" y="47">4</text>
 <text x="247" y="39">5</text><text x="251" y="65">6</text><text x="186" y="61">7</text><text x="161" y="43">8</text>
-<text x="276" y="105">9</text><text x="48" y="46">10</text><text x="259" y="47">11</text><text x="95" y="38">12</text>
+<text x="276" y="105">9</text><text x="48" y="46">10</text><text x="259" y="47">11</text><text x="96" y="41">12</text>
 <text x="148" y="35">13</text>
 </g></g>
 <rect x="1" y="1" width="298" height="146" fill="none" stroke="#191410" stroke-width="2.5"/>
